@@ -8,7 +8,7 @@
       "name": "brandye",
       "source": {
         "source": "url",
-        "url": "https://github.com/brandye-fr/brandye-mcp.git"
+        "url": "https://github.com/brandye-fr/mcp.git"
       },
       "policy": {
         "installation": "AVAILABLE",
