@@ -1,21 +1,26 @@
 #!/usr/bin/env node
-// `npx brandye`: asks for your Shopify store, then prints how to connect an AI agent to Brandye MCP.
-// It only prints text: no network requests, no files written, no telemetry.
+// `npx brandye`: installs the Brandye setup skill in your AI agents (through Vercel's `skills` CLI),
+// then says what to ask your agent. `npx brandye --print` only prints how to connect Brandye MCP by hand.
 
+import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
-import { createInterface } from "node:readline/promises";
 
 const MCP_SERVER_URL = "https://app.brandye.com/mcp";
 const REPOSITORY = "brandye-fr/mcp";
+const SKILL_NAME = "brandye-onboard";
+// Pinned: this runs on merchants' machines, so a new release of `skills` must never run unreviewed.
+const SKILLS_CLI = "skills@1.9.1";
 const GUIDE_URL = `https://github.com/${REPOSITORY}`;
 const HELP_URL = "https://help.brandye.com/getting-started/connect-brandye-mcp";
 const APP_STORE_URL =
   "https://apps.shopify.com/brandye-quiz-ai-recommendation?utm_source=npm&utm_medium=cli&utm_content=npx-brandye";
+const NEXT_PROMPT = "Set up Brandye on my Shopify store";
 const MYSHOPIFY_SUFFIX = ".myshopify.com";
 const STORE_PLACEHOLDER = `your-store${MYSHOPIFY_SUFFIX}`;
 const STORE_HANDLE_PATTERN = /^[a-z0-9][a-z0-9-]*$/;
-const MAX_STORE_PROMPTS = 3;
-const EXIT_CODE_INTERRUPTED = 130;
+const HELP_ARGS = new Set(["--help", "-h", "help"]);
+const VERSION_ARGS = new Set(["--version", "-v"]);
+const PRINT_ARG = "--print";
 
 function readVersion() {
   const packageJson = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
@@ -29,46 +34,33 @@ function toMyshopifyDomain(input) {
   return STORE_HANDLE_PATTERN.test(handle) ? `${handle}${MYSHOPIFY_SUFFIX}` : null;
 }
 
-function invalidStoreMessage(input) {
-  return `"${input}" isn't a Shopify store domain. Use your *.myshopify.com domain, e.g. my-store.myshopify.com.`;
-}
-
-/** Asks for the store until it's valid; an empty answer, or too many invalid ones, leaves it out. */
-async function askForStore() {
-  const prompt = createInterface({ input: process.stdin, output: process.stdout });
-  prompt.on("SIGINT", () => {
-    prompt.close();
-    process.exit(EXIT_CODE_INTERRUPTED);
-  });
-  try {
-    for (let attempt = 1; attempt <= MAX_STORE_PROMPTS; attempt += 1) {
-      const answer = (await prompt.question("Your Shopify store (e.g. my-store.myshopify.com, Enter to skip): ")).trim();
-      if (!answer) return null;
-      const store = toMyshopifyDomain(answer);
-      if (store) return store;
-      console.log(invalidStoreMessage(answer));
-    }
-    return null;
-  } finally {
-    prompt.close();
-  }
-}
-
 function printUsage() {
-  console.log(`Usage: npx brandye [store]
+  console.log(`Brandye: AI product quizzes, shopping assistant and product Q&A for Shopify.
 
-Asks for your Shopify store, then prints how to connect your AI agent to Brandye MCP.
-Pass the store to skip the question, e.g. npx brandye my-store.myshopify.com.`);
+Usage
+  npx brandye                 Install the Brandye setup skill in your AI agents
+                              (Claude Code, Codex, Cursor and others), then
+                              ask your agent: "${NEXT_PROMPT}"
+  npx brandye --print [store] Only print your Brandye MCP server URL and how to
+                              connect it by hand, e.g. npx brandye --print my-store
+  npx brandye --help          Show this help
+  npx brandye --version       Show the version
+
+For AI agents: run \`npx brandye\`, then use the ${SKILL_NAME} skill it installs.
+It interviews the merchant, drafts their setup from the store's catalog,
+and applies it through Brandye MCP once Brandye is installed.
+
+Guide: ${GUIDE_URL}`);
 }
 
-function printSetup(store) {
+function printManualSetup(store) {
   const serverUrl = `${MCP_SERVER_URL}?shop=${store ?? STORE_PLACEHOLDER}`;
   console.log(`
 Brandye: AI product quizzes, shopping assistant and product Q&A for Shopify.
 
 Your Brandye MCP server URL:
   ${serverUrl}
-${store ? "" : "  (replace your-store with your store, or run `npx brandye my-store`)\n"}
+${store ? "" : "  (replace your-store with your store, or run `npx brandye --print my-store`)\n"}
 Claude Code: the Brandye plugin adds Brandye MCP and the setup skill
   claude plugin marketplace add ${REPOSITORY}
   claude plugin install brandye@brandye
@@ -87,24 +79,68 @@ Guide and setup skill: ${GUIDE_URL}
 `);
 }
 
-async function main(args) {
-  const [firstArg] = args;
-  if (firstArg === "--help" || firstArg === "-h") return printUsage();
-  if (firstArg === "--version" || firstArg === "-v") return console.log(readVersion());
+function printNextSteps() {
+  console.log(`
+Brandye's setup skill is installed.
 
-  if (firstArg) {
-    const store = toMyshopifyDomain(firstArg);
-    if (!store) {
-      console.error(invalidStoreMessage(firstArg));
+Next: open your AI agent (start a new session if it was already open) and ask:
+  "${NEXT_PROMPT}"
+
+It asks a few questions about your store, drafts your setup, then helps you
+install Brandye and connect it. Other ways to connect: npx brandye --print
+`);
+}
+
+/** Runs Vercel's `skills` CLI; it finds the agents on this machine and installs the skill globally. */
+function installSkill() {
+  const canAsk = Boolean(process.stdin.isTTY && process.stdout.isTTY);
+  const args = ["--yes", SKILLS_CLI, "add", REPOSITORY, "--skill", SKILL_NAME, "--global"];
+  // Without a terminal (an AI agent or a script runs this), nobody can answer the agent picker.
+  if (!canAsk) args.push("--yes");
+  const npx = process.platform === "win32" ? "npx.cmd" : "npx";
+  const result = spawnSync(npx, args, {
+    stdio: "inherit",
+    shell: process.platform === "win32",
+    // `skills` sends anonymous usage data to skills.sh unless told not to; Brandye's CLI sends none.
+    env: { ...process.env, DO_NOT_TRACK: "1" },
+  });
+  if (result.error) {
+    console.error(`Couldn't run npx (${result.error.message}). Install the skill by hand: npx ${SKILLS_CLI} add ${REPOSITORY}`);
+    return 1;
+  }
+  return result.status ?? 1;
+}
+
+function main(args) {
+  const [firstArg, secondArg] = args;
+  if (HELP_ARGS.has(firstArg)) return printUsage();
+  if (VERSION_ARGS.has(firstArg)) return console.log(readVersion());
+
+  // `--print [store]`, or a store on its own as in 0.1.0: print the manual setup.
+  const storeArg = firstArg === PRINT_ARG ? secondArg : firstArg;
+  if (firstArg === PRINT_ARG || firstArg) {
+    if (storeArg?.startsWith("-")) {
+      console.error(`Unknown option "${storeArg}".\n`);
+      printUsage();
       process.exitCode = 1;
       return;
     }
-    return printSetup(store);
+    const store = storeArg ? toMyshopifyDomain(storeArg) : null;
+    if (storeArg && !store) {
+      console.error(`"${storeArg}" isn't a Shopify store domain. Use your *.myshopify.com domain, e.g. my-store.myshopify.com.`);
+      process.exitCode = 1;
+      return;
+    }
+    return printManualSetup(store);
   }
 
-  // Agents and scripts often run commands without a terminal to answer in: don't wait for an answer there.
-  const canAsk = process.stdin.isTTY && process.stdout.isTTY;
-  printSetup(canAsk ? await askForStore() : null);
+  const status = installSkill();
+  if (status !== 0) {
+    console.error(`\nThe skill wasn't installed. To connect Brandye by hand instead: npx brandye --print`);
+    process.exitCode = status;
+    return;
+  }
+  printNextSteps();
 }
 
-await main(process.argv.slice(2));
+main(process.argv.slice(2));
