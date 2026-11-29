@@ -1,0 +1,24 @@
+{
+  "name": "brandye",
+  "version": "1.0.0",
+  "description": "Set up and run Brandye's AI product quizzes, AI shopping assistant and product questions on your Shopify store from your AI agent: Brandye MCP plus an onboarding skill.",
+  "author": {
+    "name": "Brandye",
+    "email": "contact@brandye.com",
+    "url": "https://brandye.com"
+  },
+  "homepage": "https://brandye.com",
+  "repository": "https://github.com/brandye-fr/brandye-mcp",
+  "license": "MIT",
+  "keywords": [
+    "brandye",
+    "shopify",
+    "mcp",
+    "product-quiz",
+    "shopping-assistant",
+    "ecommerce",
+    "skills"
+  ],
+  "mcpServers": "./.mcp.json",
+  "skills": "./skills/"
+}

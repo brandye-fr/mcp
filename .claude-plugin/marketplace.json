@@ -1,0 +1,23 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "brandye",
+  "description": "Brandye plugins for Claude Code",
+  "owner": {
+    "name": "Brandye",
+    "email": "contact@brandye.com"
+  },
+  "plugins": [
+    {
+      "name": "brandye",
+      "description": "Set up and run Brandye's AI product quizzes, AI shopping assistant and product questions on your Shopify store from your AI agent: Brandye MCP plus an onboarding skill.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Brandye",
+        "email": "contact@brandye.com"
+      },
+      "source": "./",
+      "category": "productivity",
+      "homepage": "https://github.com/brandye-fr/brandye-mcp"
+    }
+  ]
+}

@@ -165,7 +165,8 @@ plan (Free is one click). Ask them to tell you when that's done, and wait.
 
 ## 7. Connect Brandye MCP
 
-Check whether a `brandye` MCP server is already connected. If not, add it with their
+Check whether a `brandye` MCP server is already connected. If the Brandye plugin is installed, it
+already is: skip to approving access below. If not, add it with their
 `*.myshopify.com` domain (`myshopifyDomain` in `catalog.json`), for example in Claude Code:
 
 ```sh

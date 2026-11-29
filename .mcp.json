@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "brandye": {
+      "type": "http",
+      "url": "https://app.brandye.com/mcp"
+    }
+  }
+}

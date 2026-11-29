@@ -1,0 +1,46 @@
+{
+  "name": "brandye",
+  "version": "1.0.0",
+  "description": "Set up and run Brandye's AI product quizzes, AI shopping assistant and product questions on your Shopify store from your AI agent: Brandye MCP plus an onboarding skill.",
+  "author": {
+    "name": "Brandye",
+    "email": "contact@brandye.com",
+    "url": "https://brandye.com"
+  },
+  "homepage": "https://brandye.com",
+  "repository": "https://github.com/brandye-fr/brandye-mcp",
+  "license": "MIT",
+  "keywords": [
+    "brandye",
+    "shopify",
+    "mcp",
+    "product-quiz",
+    "shopping-assistant",
+    "skills"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Brandye",
+    "shortDescription": "AI quizzes and shopping assistant for Shopify",
+    "longDescription": "Build product quizzes, run the AI shopping assistant and AI answers on product pages, and read what shoppers answer and ask, on your Shopify store. New to Brandye? The onboarding skill drafts your setup from your catalog, previews it, and saves it once Brandye is installed.",
+    "developerName": "Brandye",
+    "category": "Business & Operations",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "logo": "./assets/brandye-icon.png",
+    "composerIcon": "./assets/brandye-icon.png",
+    "brandColor": "#7039A5",
+    "websiteURL": "https://brandye.com",
+    "privacyPolicyURL": "https://brandye.com/terms-and-conditions/",
+    "termsOfServiceURL": "https://brandye.com/terms-and-conditions/",
+    "supportURL": "https://help.brandye.com",
+    "defaultPrompt": [
+      "Set up Brandye on my Shopify store.",
+      "Show me the most common quiz answers from the last seven days.",
+      "What do shoppers ask the chat about most?"
+    ]
+  }
+}

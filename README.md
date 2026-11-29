@@ -14,13 +14,41 @@ Brandye is a Shopify app for AI product recommendation quizzes, an AI shopping a
 
 Most of what you can do in the Brandye app, you can also do through Brandye MCP. Steps Shopify keeps for you, such as turning on the theme app embed or approving a charge, stay in Shopify.
 
+## Install the Brandye plugin
+
+The plugin adds Brandye MCP and the onboarding skill to your agent in one step.
+
+**Claude Code**
+
+```sh
+claude plugin marketplace add brandye-fr/brandye-mcp
+claude plugin install brandye@brandye
+```
+
+**Codex**
+
+```sh
+codex plugin marketplace add brandye-fr/brandye-mcp
+codex plugin add brandye@brandye
+```
+
+**Gemini CLI** (Brandye MCP only)
+
+```sh
+gemini extensions install https://github.com/brandye-fr/brandye-mcp
+```
+
+Brandye MCP asks for your store and for your approval in Shopify the first time your agent uses it.
+
 ## New to Brandye? Set it up from your agent
+
+With the plugin installed, ask your agent to set up Brandye, or run `/brandye:brandye-onboard` in Claude Code. Without the plugin, add just the skill:
 
 ```sh
 npx skills add brandye-fr/brandye-mcp
 ```
 
-Then ask your agent to set up Brandye, or run `/brandye-onboard` in Claude Code. It asks a few questions about your store, drafts a quiz or product questions from your catalog and shows you a preview. Then it walks you through installing Brandye and saves the setup to your store through Brandye MCP. It needs Node.js 18 or later.
+and run `/brandye-onboard`. It asks a few questions about your store, drafts a quiz or product questions from your catalog and shows you a preview. Then it walks you through installing Brandye and saves the setup to your store through Brandye MCP. It needs Node.js 18 or later.
 
 ## Before you start
 

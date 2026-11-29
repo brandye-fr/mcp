@@ -1,0 +1,20 @@
+{
+  "name": "brandye",
+  "interface": {
+    "displayName": "Brandye"
+  },
+  "plugins": [
+    {
+      "name": "brandye",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/brandye-fr/brandye-mcp.git"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Business & Operations"
+    }
+  ]
+}
