@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.brandye-fr/brandye-mcp",
+  "name": "com.brandye/mcp",
   "title": "Brandye",
   "description": "Build product quizzes, run the AI shopping assistant and read analytics for a Shopify store.",
   "repository": {
