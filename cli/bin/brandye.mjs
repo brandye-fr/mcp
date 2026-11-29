@@ -12,6 +12,19 @@ const REPOSITORY = "brandye-fr/mcp";
 const SKILL_NAME = "brandye-onboard";
 // Pinned: this runs on merchants' machines, so a new release of `skills` must never run unreviewed.
 const SKILLS_CLI = "skills@1.9.1";
+// With `--yes` and no `--agent`, `skills` also targets PromptScript, which refuses global installs and
+// prints a failure. The files are the same either way: one folder in ~/.agents/skills, which every
+// "universal" agent reads, plus a link for Claude Code.
+const AGENTS_WITHOUT_TERMINAL = Object.freeze([
+  "claude-code",
+  "codex",
+  "cursor",
+  "gemini-cli",
+  "github-copilot",
+  "amp",
+  "cline",
+  "opencode",
+]);
 const GUIDE_URL = `https://github.com/${REPOSITORY}`;
 const HELP_URL = "https://help.brandye.com/getting-started/connect-brandye-mcp";
 const APP_STORE_URL =
@@ -110,7 +123,7 @@ install Brandye and connect it. Other ways to connect: npx brandye --print
 function installSkill(canAsk) {
   const args = ["--yes", SKILLS_CLI, "add", REPOSITORY, "--skill", SKILL_NAME, "--global"];
   // Without a terminal (an AI agent or a script runs this), nobody can answer the agent picker.
-  if (!canAsk) args.push("--yes");
+  if (!canAsk) args.push("--yes", "--agent", ...AGENTS_WITHOUT_TERMINAL);
   const npx = process.platform === "win32" ? "npx.cmd" : "npx";
   const result = spawnSync(npx, args, {
     stdio: "inherit",
