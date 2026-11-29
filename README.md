@@ -8,8 +8,6 @@
 
 ## Get started
 
-Pick the tool you use.
-
 **Claude Code**
 
 ```sh
