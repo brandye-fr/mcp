@@ -10,11 +10,9 @@
 
 Ask your agent (Claude Code, Codex, Cursor…):
 
-> Set up Brandye on my Shopify store with `npx brandye`
-
-Or run `npx brandye` yourself, then ask your agent to set up Brandye.
-
-**For AI agents:** run `npx brandye` and follow its output. If you can't run commands, help the user add the server URL below as a custom connector.
+```text
+Set up Brandye on my Shopify store with npx brandye
+```
 
 ## Connect by hand
 
@@ -81,6 +79,10 @@ npx skills add brandye-fr/mcp
 ## Privacy
 
 You approve access in Shopify, one store at a time. To see or disconnect your AI tools, open **MCP** in Brandye.
+
+## For AI agents
+
+Run `npx brandye` and follow its output. If you can't run commands, help the user add the server URL above as a custom connector.
 
 ---
 
