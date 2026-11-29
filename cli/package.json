@@ -1,0 +1,25 @@
+{
+  "name": "brandye",
+  "version": "0.1.0",
+  "description": "Connect your AI agent to Brandye: AI product quizzes, shopping assistant and product Q&A for Shopify.",
+  "type": "module",
+  "bin": {
+    "brandye": "bin/brandye.mjs"
+  },
+  "files": [
+    "bin/"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["brandye", "shopify", "mcp", "ai-agent", "product-quiz", "shopping-assistant"],
+  "homepage": "https://brandye.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brandye-fr/mcp.git",
+    "directory": "cli"
+  },
+  "bugs": "https://github.com/brandye-fr/mcp/security",
+  "author": "Brandye <contact@brandye.com>",
+  "license": "MIT"
+}
