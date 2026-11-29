@@ -58,11 +58,11 @@ Add Brandye MCP in one click:
 
 **Cursor**
 
-[<img src="https://cursor.com/deeplink/mcp-install-dark.svg" alt="Add to Cursor" height="32">](https://cursor.com/en/install-mcp?name=brandye&config=eyJ1cmwiOiJodHRwczovL2FwcC5icmFuZHllLmNvbS9tY3AifQ%3D%3D)
+[<img src="https://cursor.com/deeplink/mcp-install-dark.svg" alt="Add to Cursor">](https://cursor.com/en/install-mcp?name=brandye&config=eyJ1cmwiOiJodHRwczovL2FwcC5icmFuZHllLmNvbS9tY3AifQ%3D%3D)
 
 **VS Code**
 
-[<img src="https://img.shields.io/badge/Install_in_VS_Code-0098FF?style=flat&logo=visualstudiocode&logoColor=white" alt="Install in VS Code" height="32">](https://vscode.dev/redirect/mcp/install?name=brandye&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapp.brandye.com%2Fmcp%22%7D)
+[<img src="assets/add-to-vscode-dark.svg" alt="Add to VS Code">](https://vscode.dev/redirect/mcp/install?name=brandye&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapp.brandye.com%2Fmcp%22%7D)
 
 Then ask your agent:
 
