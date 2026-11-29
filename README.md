@@ -54,9 +54,17 @@ https://app.brandye.com/mcp
 <details>
 <summary><strong>Cursor, VS Code</strong></summary>
 
-[<img src="https://cursor.com/deeplink/mcp-install-dark.svg" alt="Install in Cursor" height="32">](https://cursor.com/en/install-mcp?name=brandye&config=eyJ1cmwiOiJodHRwczovL2FwcC5icmFuZHllLmNvbS9tY3AifQ%3D%3D) [<img src="https://img.shields.io/badge/VS_Code-Install_Brandye-0098FF?style=for-the-badge&logo=visualstudiocode&logoColor=white" alt="Install in VS Code" height="32">](https://vscode.dev/redirect/mcp/install?name=brandye&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapp.brandye.com%2Fmcp%22%7D)
+Add Brandye MCP in one click:
 
-New to Brandye? Ask it:
+**Cursor**
+
+[<img src="https://cursor.com/deeplink/mcp-install-dark.svg" alt="Add to Cursor" height="32">](https://cursor.com/en/install-mcp?name=brandye&config=eyJ1cmwiOiJodHRwczovL2FwcC5icmFuZHllLmNvbS9tY3AifQ%3D%3D)
+
+**VS Code**
+
+[<img src="https://img.shields.io/badge/Install_in_VS_Code-0098FF?style=flat&logo=visualstudiocode&logoColor=white" alt="Install in VS Code" height="32">](https://vscode.dev/redirect/mcp/install?name=brandye&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapp.brandye.com%2Fmcp%22%7D)
+
+Then ask your agent:
 
 ```text
 Set up Brandye on my Shopify store with npx brandye
