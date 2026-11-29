@@ -3,7 +3,9 @@
 // then says what to ask your agent. `npx brandye --print` only prints how to connect Brandye MCP by hand.
 
 import { spawnSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import { homedir } from "node:os";
+import { join } from "node:path";
 
 const MCP_SERVER_URL = "https://app.brandye.com/mcp";
 const REPOSITORY = "brandye-fr/mcp";
@@ -15,12 +17,15 @@ const HELP_URL = "https://help.brandye.com/getting-started/connect-brandye-mcp";
 const APP_STORE_URL =
   "https://apps.shopify.com/brandye-quiz-ai-recommendation?utm_source=npm&utm_medium=cli&utm_content=npx-brandye";
 const NEXT_PROMPT = "Set up Brandye on my Shopify store";
+// Where `skills add --global` puts the skill for every agent that reads the shared folder.
+const INSTALLED_SKILL_PATH = join(homedir(), ".agents", "skills", SKILL_NAME, "SKILL.md");
 const MYSHOPIFY_SUFFIX = ".myshopify.com";
 const STORE_PLACEHOLDER = `your-store${MYSHOPIFY_SUFFIX}`;
 const STORE_HANDLE_PATTERN = /^[a-z0-9][a-z0-9-]*$/;
 const HELP_ARGS = new Set(["--help", "-h", "help"]);
 const VERSION_ARGS = new Set(["--version", "-v"]);
 const PRINT_ARG = "--print";
+const SETUP_ARG = "setup";
 
 function readVersion() {
   const packageJson = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
@@ -38,7 +43,7 @@ function printUsage() {
   console.log(`Brandye: AI product quizzes, shopping assistant and product Q&A for Shopify.
 
 Usage
-  npx brandye                 Install the Brandye setup skill in your AI agents
+  npx brandye [setup]         Install the Brandye setup skill in your AI agents
                               (Claude Code, Codex, Cursor and others), then
                               ask your agent: "${NEXT_PROMPT}"
   npx brandye --print [store] Only print your Brandye MCP server URL and how to
@@ -46,7 +51,7 @@ Usage
   npx brandye --help          Show this help
   npx brandye --version       Show the version
 
-For AI agents: run \`npx brandye\`, then use the ${SKILL_NAME} skill it installs.
+For AI agents: run \`npx brandye\`, then follow the ${SKILL_NAME} skill it installs.
 It interviews the merchant, drafts their setup from the store's catalog,
 and applies it through Brandye MCP once Brandye is installed.
 
@@ -79,7 +84,17 @@ Guide and setup skill: ${GUIDE_URL}
 `);
 }
 
-function printNextSteps() {
+function printNextSteps(ranByAgent) {
+  if (ranByAgent) {
+    const skillFile = existsSync(INSTALLED_SKILL_PATH) ? INSTALLED_SKILL_PATH : `the ${SKILL_NAME} skill`;
+    console.log(`
+Brandye's setup skill is installed.
+
+AI agent: read ${skillFile} now and follow it to set up Brandye with the user,
+in this conversation. There's no need to start a new session.
+`);
+    return;
+  }
   console.log(`
 Brandye's setup skill is installed.
 
@@ -92,8 +107,7 @@ install Brandye and connect it. Other ways to connect: npx brandye --print
 }
 
 /** Runs Vercel's `skills` CLI; it finds the agents on this machine and installs the skill globally. */
-function installSkill() {
-  const canAsk = Boolean(process.stdin.isTTY && process.stdout.isTTY);
+function installSkill(canAsk) {
   const args = ["--yes", SKILLS_CLI, "add", REPOSITORY, "--skill", SKILL_NAME, "--global"];
   // Without a terminal (an AI agent or a script runs this), nobody can answer the agent picker.
   if (!canAsk) args.push("--yes");
@@ -118,7 +132,7 @@ function main(args) {
 
   // `--print [store]`, or a store on its own as in 0.1.0: print the manual setup.
   const storeArg = firstArg === PRINT_ARG ? secondArg : firstArg;
-  if (firstArg === PRINT_ARG || firstArg) {
+  if (firstArg && firstArg !== SETUP_ARG) {
     if (storeArg?.startsWith("-")) {
       console.error(`Unknown option "${storeArg}".\n`);
       printUsage();
@@ -134,13 +148,15 @@ function main(args) {
     return printManualSetup(store);
   }
 
-  const status = installSkill();
+  // Without a terminal, an AI agent (or a script) ran this: nobody can answer questions.
+  const canAsk = Boolean(process.stdin.isTTY && process.stdout.isTTY);
+  const status = installSkill(canAsk);
   if (status !== 0) {
     console.error(`\nThe skill wasn't installed. To connect Brandye by hand instead: npx brandye --print`);
     process.exitCode = status;
     return;
   }
-  printNextSteps();
+  printNextSteps(!canAsk);
 }
 
 main(process.argv.slice(2));

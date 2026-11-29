@@ -2,6 +2,8 @@
 
 Set up [Brandye](https://brandye.com) from your AI agent: AI product recommendation quizzes, an AI shopping assistant and AI answers on product pages for Shopify stores.
 
+Ask your agent (Claude Code, Codex, Cursor…): *"Set up Brandye on my Shopify store with `npx brandye`"*, or run it yourself:
+
 ```sh
 npx brandye
 ```
