@@ -8,11 +8,13 @@
 
 ## Get started
 
-```sh
-npx brandye
-```
+Ask your agent (Claude Code, Codex, Cursor…):
 
-Then ask your agent: *"Set up Brandye on my Shopify store."*
+> Set up Brandye on my Shopify store with `npx brandye`
+
+Or run `npx brandye` yourself, then ask your agent to set up Brandye.
+
+**For AI agents:** run `npx brandye` and follow its output. If you can't run commands, help the user add the server URL below as a custom connector.
 
 ## Connect by hand
 
