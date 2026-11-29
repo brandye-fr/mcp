@@ -1,7 +1,7 @@
 {
   "name": "brandye",
-  "version": "0.1.0",
-  "description": "Connect your AI agent to Brandye: AI product quizzes, shopping assistant and product Q&A for Shopify.",
+  "version": "0.2.0",
+  "description": "Set up Brandye from your AI agent: AI product quizzes, shopping assistant and product Q&A for Shopify.",
   "type": "module",
   "bin": {
     "brandye": "bin/brandye.mjs"
@@ -12,7 +12,14 @@
   "engines": {
     "node": ">=18"
   },
-  "keywords": ["brandye", "shopify", "mcp", "ai-agent", "product-quiz", "shopping-assistant"],
+  "keywords": [
+    "brandye",
+    "shopify",
+    "mcp",
+    "ai-agent",
+    "product-quiz",
+    "shopping-assistant"
+  ],
   "homepage": "https://brandye.com",
   "repository": {
     "type": "git",
