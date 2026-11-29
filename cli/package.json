@@ -1,6 +1,6 @@
 {
   "name": "brandye",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Set up Brandye from your AI agent: AI product quizzes, shopping assistant and product Q&A for Shopify.",
   "type": "module",
   "bin": {
