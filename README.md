@@ -50,14 +50,14 @@ Ask it:
 Set up Brandye on my Shopify store with npx brandye
 ```
 
-Already using Brandye? Connect it in one click:
-
-[<img src="https://cursor.com/deeplink/mcp-install-dark.svg" alt="Install in Cursor" height="32">](https://cursor.com/en/install-mcp?name=brandye&config=eyJ1cmwiOiJodHRwczovL2FwcC5icmFuZHllLmNvbS9tY3AifQ%3D%3D) [<img src="https://img.shields.io/badge/VS_Code-Install_Brandye-0098FF?style=for-the-badge&logo=visualstudiocode&logoColor=white" alt="Install in VS Code" height="32">](https://vscode.dev/redirect/mcp/install?name=brandye&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapp.brandye.com%2Fmcp%22%7D)
-
 You approve access in Shopify the first time. No API key.
 
 <details>
 <summary>Connect by hand</summary>
+
+**Cursor, VS Code:** one click.
+
+[<img src="https://cursor.com/deeplink/mcp-install-dark.svg" alt="Install in Cursor" height="32">](https://cursor.com/en/install-mcp?name=brandye&config=eyJ1cmwiOiJodHRwczovL2FwcC5icmFuZHllLmNvbS9tY3AifQ%3D%3D) [<img src="https://img.shields.io/badge/VS_Code-Install_Brandye-0098FF?style=for-the-badge&logo=visualstudiocode&logoColor=white" alt="Install in VS Code" height="32">](https://vscode.dev/redirect/mcp/install?name=brandye&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapp.brandye.com%2Fmcp%22%7D)
 
 Your server URL, with your store:
 
