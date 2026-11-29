@@ -8,11 +8,27 @@
     "source": "github"
   },
   "websiteUrl": "https://brandye.com",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "remotes": [
     {
       "type": "streamable-http",
       "url": "https://app.brandye.com/mcp"
+    }
+  ],
+  "icons": [
+    {
+      "src": "https://brandye.com/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    },
+    {
+      "src": "https://brandye.com/icon-192.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "192x192"
+      ]
     }
   ]
 }
