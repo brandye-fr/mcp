@@ -1,0 +1,4 @@
+.DS_Store
+node_modules/
+# What the onboarding skill writes when it's run from this folder
+brandye-onboarding/
