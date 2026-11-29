@@ -62,8 +62,6 @@ Set up Brandye on my Shopify store with npx brandye
 
 </details>
 
-You approve access in Shopify the first time. No API key.
-
 <details>
 <summary>Connect by hand</summary>
 
