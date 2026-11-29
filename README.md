@@ -8,13 +8,54 @@
 
 ## Get started
 
-Ask your agent (Claude Code, Codex, Cursor…):
+Pick the tool you use.
+
+**Claude Code**
+
+```sh
+claude plugin marketplace add brandye-fr/mcp
+claude plugin install brandye@brandye
+```
+
+Then ask Claude:
+
+```text
+Set up Brandye on my Shopify store
+```
+
+**Codex**
+
+```sh
+codex plugin marketplace add brandye-fr/mcp
+codex plugin add brandye@brandye
+```
+
+Then ask Codex:
+
+```text
+Set up Brandye on my Shopify store
+```
+
+**Claude, ChatGPT, Perplexity**
+
+Add a custom connector with this URL ([steps for each tool](https://help.brandye.com/getting-started/connect-brandye-mcp)):
+
+```text
+https://app.brandye.com/mcp
+```
+
+**Any other agent** (Cursor, Copilot, Gemini…)
+
+Ask it:
 
 ```text
 Set up Brandye on my Shopify store with npx brandye
 ```
 
-## Connect by hand
+You approve access in Shopify the first time. No API key.
+
+<details>
+<summary>Connect by hand</summary>
 
 Your server URL, with your store:
 
@@ -32,39 +73,6 @@ claude mcp add --scope user --transport http brandye "https://app.brandye.com/mc
 
 ```sh
 codex mcp add brandye --url "https://app.brandye.com/mcp?shop=your-store.myshopify.com"
-```
-
-**Claude, ChatGPT, Perplexity:** add a custom connector with the server URL. [Steps for each tool](https://help.brandye.com/getting-started/connect-brandye-mcp).
-
-You approve access in Shopify the first time. No API key.
-
-<details>
-<summary>Other ways to install</summary>
-
-**Claude Code plugin** (Brandye MCP and the setup skill)
-
-```sh
-claude plugin marketplace add brandye-fr/mcp
-claude plugin install brandye@brandye
-```
-
-**Codex plugin**
-
-```sh
-codex plugin marketplace add brandye-fr/mcp
-codex plugin add brandye@brandye
-```
-
-**Gemini CLI**
-
-```sh
-gemini extensions install https://github.com/brandye-fr/mcp
-```
-
-**Setup skill only**
-
-```sh
-npx skills add brandye-fr/mcp
 ```
 
 </details>
