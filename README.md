@@ -17,7 +17,11 @@ claude plugin marketplace add brandye-fr/mcp
 claude plugin install brandye@brandye
 ```
 
-Then ask Claude: *Set up Brandye on my Shopify store*
+Then ask Claude:
+
+```text
+Set up Brandye on my Shopify store
+```
 
 **Codex**
 
@@ -26,15 +30,27 @@ codex plugin marketplace add brandye-fr/mcp
 codex plugin add brandye@brandye
 ```
 
-Then ask Codex: *Set up Brandye on my Shopify store*
+Then ask Codex:
+
+```text
+Set up Brandye on my Shopify store
+```
 
 **Claude, ChatGPT, Perplexity**
 
-Add a custom connector with `https://app.brandye.com/mcp`. [Steps for each tool](https://help.brandye.com/getting-started/connect-brandye-mcp)
+Add a custom connector with this URL ([steps for each tool](https://help.brandye.com/getting-started/connect-brandye-mcp)):
+
+```text
+https://app.brandye.com/mcp
+```
 
 **Any other agent** (Cursor, Copilot, Gemini…)
 
-Ask it: *Set up Brandye on my Shopify store with npx brandye*
+Ask it:
+
+```text
+Set up Brandye on my Shopify store with npx brandye
+```
 
 You approve access in Shopify the first time. No API key.
 
