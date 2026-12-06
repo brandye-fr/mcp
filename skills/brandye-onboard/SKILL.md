@@ -149,10 +149,7 @@ node <this skill's folder>/render-preview.mjs brandye-onboarding/draft.json bran
 Then open `brandye-onboarding/preview.html` in their browser (`open` on macOS, `xdg-open` on Linux,
 `start` on Windows). It lists the quiz questions and options, the example results with real product
 images and prices, and the product questions per product. Tell them plainly that it's a summary of
-the draft, not the real quiz.
-
-<!-- A live preview with Brandye's own quiz widget is planned. This step will use it once it's
-available; until then, use the summary page above. -->
+the draft, not the real quiz: they can play the real quiz once it's in Brandye (step 8).
 
 ## 6. Install Brandye
 
@@ -190,7 +187,9 @@ it; if `ready`, add to it rather than replace it.
 Then, for what they chose:
 
 - **Quiz:** `create_quiz` with `quiz.create_quiz`, then `create_placement` with `placementType`.
-  It's created switched off: ask before turning it on.
+  It's created switched off: ask before turning it on. If `create_placement` returned a
+  `previewUrl`, open it in their browser as in step 5: it's the real quiz, playable now, before the
+  theme step and while it's switched off. It lasts an hour; `list_quizzes` gives a fresh one.
 - **Product questions:** knowledge first, since the chat answers from it: `update_knowledge_base`
   (add with `appendToContent`), and `add_knowledge_source` for their FAQ or care pages if they have
   some. Then `add_product_questions`, with each handle's `id` from `catalog.json` as `productId` and
