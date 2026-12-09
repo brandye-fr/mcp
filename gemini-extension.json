@@ -1,6 +1,6 @@
 {
   "name": "brandye",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "mcpServers": {
     "brandye": {
       "httpUrl": "https://app.brandye.com/mcp"

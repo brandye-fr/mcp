@@ -16,6 +16,10 @@ Never tell the merchant something is live before the MCP tools have confirmed it
 Ask **one question at a time** and wait for the answer. Keep questions short and plain. Build only
 from what they said; ask rather than fill a gap with something plausible.
 
+How each part of Brandye works is in the help center, which lists its pages at
+https://help.brandye.com/llms.txt: read the page you need rather than guessing. Once Brandye MCP is
+connected, its tools say how to call them and its help tools read the same pages.
+
 Keep everything for this session in a `brandye-onboarding/` folder in the current directory:
 `catalog.json`, `draft.json`, `preview.html`. Tell the merchant they can delete it at the end.
 
@@ -60,7 +64,7 @@ Ask what they want shoppers to be able to do. One or more is fine; with more, st
    type, fit, ingredients, use case.
 2. **Product questions**: prompts on a product page that open a chat about that product. Best when
    the same pre-purchase questions keep coming up: materials, sizing, compatibility, care.
-3. **AI Shopping Assistant**: a store-wide chat bar. Best when the catalogue is broad and shoppers
+3. **AI Shopping Assistant**: a chat bar or button on every page. Best when the catalogue is broad and shoppers
    arrive without knowing what they want. A store with fifteen products and an obvious structure gets
    little from it; say so.
 
@@ -180,9 +184,9 @@ draft is saved, so it carries on from here.
 ## 8. Apply the draft
 
 First read what's already there: `list_quizzes`, `list_product_questions`, `get_knowledge_base`,
-`get_shopping_assistant_settings`. Build on it rather than duplicate it. The knowledge base is
-written from their site at install: if its `state` is `generating`, carry on and don't write over
-it; if `ready`, add to it rather than replace it.
+`get_shopping_assistant_settings`. Build on it rather than duplicate it. Brandye writes the knowledge
+base from their site after install: follow the `note` that `get_knowledge_base` returns with its
+`state` before writing to it, and add to it rather than replace it.
 
 Then, for what they chose:
 
