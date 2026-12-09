@@ -18,7 +18,7 @@ from what they said; ask rather than fill a gap with something plausible.
 
 How each part of Brandye works is in the help center, which lists its pages at
 https://help.brandye.com/llms.txt: read the page you need rather than guessing. Once Brandye MCP is
-connected, its tools say how to call them and its help tools read the same pages.
+connected, its tools say how to call them and can search the same pages.
 
 Keep everything for this session in a `brandye-onboarding/` folder in the current directory:
 `catalog.json`, `draft.json`, `preview.html`. Tell the merchant they can delete it at the end.
@@ -186,7 +186,8 @@ draft is saved, so it carries on from here.
 First read what's already there: `list_quizzes`, `list_product_questions`, `get_knowledge_base`,
 `get_shopping_assistant_settings`. Build on it rather than duplicate it. Brandye writes the knowledge
 base from their site after install: follow the `note` that `get_knowledge_base` returns with its
-`state` before writing to it, and add to it rather than replace it.
+`state` before writing to it, and add to it rather than replace it. While it is still being written,
+apply the other parts first and come back to it.
 
 Then, for what they chose:
 
