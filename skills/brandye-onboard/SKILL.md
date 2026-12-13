@@ -112,8 +112,10 @@ didn't already cover them.
 apps export a CSV) and read it locally. It holds their customers' names and emails: send it nowhere
 but Brandye MCP, at step 8. Match each review to a product of `catalog.json` by handle, or by title
 when the file has no handle; a review with no product is a review of the store.
-Ask about the rows that match nothing rather than guess. Reviews are added as their customers wrote
-them: never invent, rewrite or leave out a review to improve the picture.
+Ask about the rows that match nothing rather than guess. A row with no review text, or text longer
+than `add_reviews` accepts, can't be added: count it with those rows and tell the merchant. Reviews
+are added as their customers wrote them: never invent, rewrite, cut or leave out a review to improve
+the picture.
 
 ## 4. The draft
 
@@ -143,7 +145,7 @@ nothing is translated later:
   "knowledgeBase": "What the merchant told you, in their words.",
   "toneOfVoice": "Their answer, in their words.",
   "shoppingAssistant": { "enabled": true, "devices": "…", "pageTypes": ["…"] },
-  "reviews": { "file": "<path to their export>", "count": 240, "products": 31, "unmatchedRows": [] }
+  "reviews": { "file": "<path to their export>", "count": 240, "products": 31, "unmatchedRows": [12, 87] }
 }
 ```
 
@@ -151,7 +153,7 @@ Leave out the parts they didn't choose. `goal` is `general`, `budget` or `lead-c
 `radio`, `checkbox` or `textfield` (free text, no options). Products are referenced by **handle** from
 `catalog.json`. `exampleResults` are 2 or 3 products you'd expect the quiz to recommend; they're only
 for the preview. The reviews stay in their file: the draft only says where it is, how many reviews
-and products it covers, and which rows match no product.
+and products it covers, and the numbers of the rows it can't add (never their names or emails).
 
 Show the merchant every quiz question with its options, and every product question, in writing.
 Let them correct it before going on.
@@ -168,7 +170,8 @@ Then open `brandye-onboarding/preview.html` in their browser (`open` on macOS, `
 `start` on Windows). It lists the quiz questions and options, the example results with real product
 images and prices, and the product questions per product. Tell them plainly that it's a summary of
 the draft, not the real quiz: they can play the real quiz once it's in Brandye (step 8). The preview
-doesn't show reviews: tell them how many you'll add, for how many products, and which rows match none.
+doesn't show reviews: tell them how many you'll add, for how many products, and which rows you can't.
+If reviews are the only part they chose, skip the page and just tell them.
 
 ## 6. Install Brandye
 
@@ -219,8 +222,10 @@ Then, for what they chose:
 - **AI Shopping Assistant:** `update_shopping_assistant_settings`.
 - **Review Agent:** if Brandye MCP lists no review tools, the Review Agent isn't on for this store
   yet: say so and skip it. Otherwise `add_reviews` in batches, each review with the handle's `id` from
-  `catalog.json` as `productId` (null for a review of the store), the rating, text, title, author,
-  email, language and date the file gives, and the file's own id as `externalId`, so running it again
+  `catalog.json` as `productId` (null for a review of the store; `list_products` finds a handle the
+  catalog lacks), the rating, text, title, author, email and date the file gives, the language it is
+  written in (from its text when the file doesn't say), and the file's own id as `externalId`, or one
+  built from the row (its product, date and author) when the file has none, so running it again
   updates rather than duplicates. Then write the translations it lists as missing with
   `update_review_translations`, and an AI summary for each product with enough reviews: see
   `list_review_summaries` and `update_review_summaries`.
@@ -237,8 +242,8 @@ Only the merchant can do this, and nothing is visible to shoppers until they do:
 - **AI Shopping Assistant:** unless `appEmbed.enabledOnLiveTheme` is true in
   `get_shopping_assistant_settings`, open the live theme's `editorUrl` from that same answer and turn
   on the app embed.
-- **Review Agent:** add the **Reviews** block to their product template in the theme editor. It
-  doesn't need the app embed.
+- **Review Agent:** add the **Reviews** block to their product template in the theme editor, and to
+  another page, such as the home page, for reviews of the store. It doesn't need the app embed.
 
 ## Finish
 
