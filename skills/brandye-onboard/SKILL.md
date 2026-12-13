@@ -1,13 +1,15 @@
 ---
 name: brandye-onboard
-description: Set up Brandye on a Shopify store from your AI agent. Interviews the merchant, drafts their quiz, product questions or AI Shopping Assistant from the store's public catalog, previews it, sends them to install Brandye, then applies the draft through Brandye MCP. Use when someone wants to try, install or set up Brandye.
+description: Set up Brandye on a Shopify store from your AI agent. Interviews the merchant, drafts their quiz, product questions, AI Shopping Assistant or Review Agent from the store's public catalog and their reviews export, previews it, sends them to install Brandye, then applies the draft through Brandye MCP. Use when someone wants to try, install or set up Brandye.
 license: MIT
 ---
 
 # Set up Brandye on a Shopify store
 
 You are helping a Shopify merchant set up Brandye: AI product recommendation quizzes, AI product
-questions on product pages, and an AI Shopping Assistant. Talk to them in the language they write in.
+questions on product pages, an AI Shopping Assistant, and the Review Agent, which shows their customer
+reviews on product pages with AI summaries and answers shoppers' questions from them. Talk to them in
+the language they write in.
 
 The flow has a hard line in the middle. **Before install, nothing can be saved to Brandye**: you
 interview, draft locally and preview. **After install**, you connect Brandye MCP and apply the draft.
@@ -67,6 +69,9 @@ Ask what they want shoppers to be able to do. One or more is fine; with more, st
 3. **AI Shopping Assistant**: a chat bar or button on every page. Best when the catalogue is broad and shoppers
    arrive without knowing what they want. A store with fifteen products and an obvious structure gets
    little from it; say so.
+4. **Review Agent**: their customer reviews on product pages, with an AI summary in each shopper's
+   language and answers to shoppers' questions drawn from the reviews. Best when they already collect
+   reviews, in another reviews app or a spreadsheet.
 
 ## 3. A few questions per choice
 
@@ -103,6 +108,15 @@ something with a fixed answer.
 product pages and the cart), on which devices, and the tone and must-nots above if product questions
 didn't already cover them.
 
+**Review Agent: 1 question.** Where are their reviews today? Ask for the export file (most reviews
+apps export a CSV) and read it locally. It holds their customers' names and emails: send it nowhere
+but Brandye MCP, at step 8. Match each review to a product of `catalog.json` by handle, or by title
+when the file has no handle; a review with no product is a review of the store.
+Ask about the rows that match nothing rather than guess. A row with no review text, or text longer
+than `add_reviews` accepts, can't be added: count it with those rows and tell the merchant. Reviews
+are added as their customers wrote them: never invent, rewrite, cut or leave out a review to improve
+the picture.
+
 ## 4. The draft
 
 Write `brandye-onboarding/draft.json`. Each part is the input of the MCP tool that will apply it, so
@@ -130,14 +144,16 @@ nothing is translated later:
   "productQuestions": [{ "handle": "<handle from catalog.json>", "questions": ["…", "…"] }],
   "knowledgeBase": "What the merchant told you, in their words.",
   "toneOfVoice": "Their answer, in their words.",
-  "shoppingAssistant": { "enabled": true, "devices": "…", "pageTypes": ["…"] }
+  "shoppingAssistant": { "enabled": true, "devices": "…", "pageTypes": ["…"] },
+  "reviews": { "file": "<path to their export>", "count": 240, "products": 31, "unmatchedRows": [12, 87] }
 }
 ```
 
 Leave out the parts they didn't choose. `goal` is `general`, `budget` or `lead-capture`; `type` is
 `radio`, `checkbox` or `textfield` (free text, no options). Products are referenced by **handle** from
 `catalog.json`. `exampleResults` are 2 or 3 products you'd expect the quiz to recommend; they're only
-for the preview.
+for the preview. The reviews stay in their file: the draft only says where it is, how many reviews
+and products it covers, and the numbers of the rows it can't add (never their names or emails).
 
 Show the merchant every quiz question with its options, and every product question, in writing.
 Let them correct it before going on.
@@ -153,7 +169,9 @@ node <this skill's folder>/render-preview.mjs brandye-onboarding/draft.json bran
 Then open `brandye-onboarding/preview.html` in their browser (`open` on macOS, `xdg-open` on Linux,
 `start` on Windows). It lists the quiz questions and options, the example results with real product
 images and prices, and the product questions per product. Tell them plainly that it's a summary of
-the draft, not the real quiz: they can play the real quiz once it's in Brandye (step 8).
+the draft, not the real quiz: they can play the real quiz once it's in Brandye (step 8). The preview
+doesn't show reviews: tell them how many you'll add, for how many products, and which rows you can't.
+If reviews are the only part they chose, skip the page and just tell them.
 
 ## 6. Install Brandye
 
@@ -202,6 +220,15 @@ Then, for what they chose:
   `list_products`.
 - **Tone:** `get_tone_of_voice`, then `update_tone_of_voice`, mapping their answer onto its fields.
 - **AI Shopping Assistant:** `update_shopping_assistant_settings`.
+- **Review Agent:** if Brandye MCP lists no review tools, the Review Agent isn't on for this store
+  yet: say so and skip it. Otherwise `add_reviews` in batches, each review with the handle's `id` from
+  `catalog.json` as `productId` (null for a review of the store; `list_products` finds a handle the
+  catalog lacks), the rating, text, title, author, email and date the file gives, the language it is
+  written in (from its text when the file doesn't say), and the file's own id as `externalId`, or one
+  built from the row (its product, date and author) when the file has none, so running it again
+  updates rather than duplicates. Then write the translations it lists as missing with
+  `update_review_translations`, and an AI summary for each product with enough reviews: see
+  `list_review_summaries` and `update_review_summaries`.
 
 If a tool rejects the input, fix the draft and retry; don't drop the part silently.
 
@@ -215,6 +242,8 @@ Only the merchant can do this, and nothing is visible to shoppers until they do:
 - **AI Shopping Assistant:** unless `appEmbed.enabledOnLiveTheme` is true in
   `get_shopping_assistant_settings`, open the live theme's `editorUrl` from that same answer and turn
   on the app embed.
+- **Review Agent:** add the **Reviews** block to their product template in the theme editor, and to
+  another page, such as the home page, for reviews of the store. It doesn't need the app embed.
 
 ## Finish
 
