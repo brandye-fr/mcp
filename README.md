@@ -3,7 +3,7 @@
 
   <h1>Brandye MCP</h1>
 
-  <p>Run <a href="https://brandye.com">Brandye</a>, the AI product quiz and shopping assistant for Shopify, from Claude, ChatGPT or any AI agent.</p>
+  <p>Run <a href="https://brandye.com">Brandye</a>, the AI product quiz, shopping assistant and Review Agent for Shopify, from Claude, ChatGPT or any AI agent.</p>
 </div>
 
 ## Get started
@@ -113,6 +113,7 @@ codex mcp add brandye --url "https://app.brandye.com/mcp?shop=your-store.myshopi
 - *Show me last week's most common quiz answers.*
 - *What do shoppers ask the chat about most?*
 - *Make the shopping assistant sound warmer.*
+- *Import the reviews from this export and show them on my product pages.*
 
 ## Privacy
 
