@@ -125,7 +125,7 @@ You approve access in Shopify, one store at a time. To see or disconnect your AI
 
 ## For AI agents
 
-Run `npx brandye` and follow its output. If you can't run commands, help the user add the server URL above as a custom connector.
+Run `npx brandye` and follow its output. If you can't run commands, help the user add the server URL above to their AI tool.
 
 ---
 
