@@ -185,17 +185,17 @@ plan (Free is one click). Ask them to tell you when that's done, and wait.
 ## 7. Connect Brandye MCP
 
 Check whether a `brandye` MCP server is already connected. If the Brandye plugin is installed, it
-already is: skip to approving access below. If not, add it with their
-`*.myshopify.com` domain (`myshopifyDomain` in `catalog.json`), for example in Claude Code:
+already is: skip to approving access below. If not, add it, for example in Claude Code:
 
 ```sh
-claude mcp add --scope user --transport http brandye "https://app.brandye.com/mcp?shop=<store>.myshopify.com"
+claude mcp add --scope user --transport http brandye "https://app.brandye.com/mcp"
 ```
 
-In Codex: `codex mcp add brandye --url "https://app.brandye.com/mcp?shop=<store>.myshopify.com"`.
+In Codex: `codex mcp add brandye --url "https://app.brandye.com/mcp"`.
 Other tools: see the README of this repository.
 
-They approve access in their Shopify admin. Some tools only load a new MCP server in a new session;
+When Brandye asks for their store, they enter their `*.myshopify.com` domain (`myshopifyDomain` in
+`catalog.json`): give it to them. They then approve access in their Shopify admin. Some tools only load a new MCP server in a new session;
 if the Brandye tools don't appear, say so, and tell them to restart and run this skill again: the
 draft is saved, so it carries on from here.
 
