@@ -43,8 +43,8 @@ Which store?
 
 Read stores locally only; send nothing anywhere until they've picked one. A custom domain
 (`shop.example.com`) is fine for the catalog; for the MCP you need the `*.myshopify.com` domain. The
-catalog script records it as `myshopifyDomain`, which can differ from the store's name; ask for it at
-step 7 only if it's missing.
+catalog script records it as `myshopifyDomain`, which can differ from the store's name. If it's
+missing, tell them at step 7 that Brandye's **MCP** page shows it.
 
 Then fetch the public catalog. The scripts need Node.js 18 or later and nothing else; if `node` is
 missing or older, say so and carry on without them:
@@ -185,23 +185,27 @@ plan (Free is one click). Ask them to tell you when that's done, and wait.
 ## 7. Connect Brandye MCP
 
 Check whether a `brandye` MCP server is already connected. If the Brandye plugin is installed, it
-already is: skip to approving access below. If not, add it with their
-`*.myshopify.com` domain (`myshopifyDomain` in `catalog.json`), for example in Claude Code:
+already is: skip to the next paragraph. If not, add it, for example in Claude Code:
 
 ```sh
-claude mcp add --scope user --transport http brandye "https://app.brandye.com/mcp?shop=<store>.myshopify.com"
+claude mcp add --scope user --transport http brandye "https://app.brandye.com/mcp"
 ```
 
-In Codex: `codex mcp add brandye --url "https://app.brandye.com/mcp?shop=<store>.myshopify.com"`.
-Other tools: see the README of this repository.
+In Codex: `codex mcp add brandye --url "https://app.brandye.com/mcp"`.
+Other tools: https://help.brandye.com/getting-started/connect-brandye-mcp.
 
-They approve access in their Shopify admin. Some tools only load a new MCP server in a new session;
+Before they connect, tell them Brandye will ask for their store, and give them their
+`*.myshopify.com` domain (`myshopifyDomain` in `catalog.json`). They then approve access in their
+Shopify admin. Some tools only load a new MCP server in a new session;
 if the Brandye tools don't appear, say so, and tell them to restart and run this skill again: the
 draft is saved, so it carries on from here.
 
 ## 8. Apply the draft
 
-First read what's already there: `list_quizzes`, `list_product_questions`, `get_knowledge_base`,
+First check the store: Brandye MCP's server instructions name the store it's connected to. If it
+isn't the draft's `store`, stop and say so: they must connect Brandye again with the right store.
+
+Then read what's already there: `list_quizzes`, `list_product_questions`, `get_knowledge_base`,
 `get_shopping_assistant_settings`. Build on it rather than duplicate it. Brandye writes the knowledge
 base from their site after install: follow the `note` that `get_knowledge_base` returns with its
 `state` before writing to it, and add to it rather than replace it. While it is still being written,

@@ -43,7 +43,7 @@ Set up Brandye on my Shopify store
 <details>
 <summary><strong>Claude, ChatGPT, Perplexity</strong></summary>
 
-Add a custom connector with this URL ([steps for each tool](https://help.brandye.com/getting-started/connect-brandye-mcp)):
+Add Brandye with this URL, then enter your store's `*.myshopify.com` domain when Brandye asks ([steps for each tool](https://help.brandye.com/getting-started/connect-brandye-mcp)):
 
 ```text
 https://app.brandye.com/mcp
@@ -87,22 +87,26 @@ Set up Brandye on my Shopify store with npx brandye
 <summary>Connect by hand</summary>
 
 
-Your server URL, with your store:
+Your server URL:
 
 ```text
-https://app.brandye.com/mcp?shop=your-store.myshopify.com
+https://app.brandye.com/mcp
 ```
+
+When Brandye asks for your store, enter its `*.myshopify.com` domain.
 
 **Claude Code**
 
 ```sh
-claude mcp add --scope user --transport http brandye "https://app.brandye.com/mcp?shop=your-store.myshopify.com"
+claude mcp add --scope user --transport http brandye "https://app.brandye.com/mcp"
 ```
 
 **Codex**
 
+In the Codex app, open **Settings** → **Plugins** → **Add MCP**, set **Type** to **Streamable HTTP**, paste the server URL, then click **Save** and **Connect**. In the terminal:
+
 ```sh
-codex mcp add brandye --url "https://app.brandye.com/mcp?shop=your-store.myshopify.com"
+codex mcp add brandye --url "https://app.brandye.com/mcp"
 ```
 
 </details>
@@ -121,7 +125,7 @@ You approve access in Shopify, one store at a time. To see or disconnect your AI
 
 ## For AI agents
 
-Run `npx brandye` and follow its output. If you can't run commands, help the user add the server URL above as a custom connector.
+Run `npx brandye` and follow its output. If you can't run commands, help the user add the server URL above to their AI tool.
 
 ---
 

@@ -33,7 +33,6 @@ const NEXT_PROMPT = "Set up Brandye on my Shopify store";
 // Where `skills add --global` puts the skill for every agent that reads the shared folder.
 const INSTALLED_SKILL_PATH = join(homedir(), ".agents", "skills", SKILL_NAME, "SKILL.md");
 const MYSHOPIFY_SUFFIX = ".myshopify.com";
-const STORE_PLACEHOLDER = `your-store${MYSHOPIFY_SUFFIX}`;
 const STORE_HANDLE_PATTERN = /^[a-z0-9][a-z0-9-]*$/;
 const HELP_ARGS = new Set(["--help", "-h", "help"]);
 const VERSION_ARGS = new Set(["--version", "-v"]);
@@ -72,13 +71,13 @@ Guide: ${GUIDE_URL}`);
 }
 
 function printManualSetup(store) {
-  const serverUrl = `${MCP_SERVER_URL}?shop=${store ?? STORE_PLACEHOLDER}`;
   console.log(`
 Brandye: AI product quizzes, shopping assistant and product Q&A for Shopify.
 
 Your Brandye MCP server URL:
-  ${serverUrl}
-${store ? "" : "  (replace your-store with your store, or run `npx brandye --print my-store`)\n"}
+  ${MCP_SERVER_URL}
+When Brandye asks for your store, enter ${store ?? "your *.myshopify.com domain"}.
+
 Claude Code: the Brandye plugin adds Brandye MCP and the setup skill
   claude plugin marketplace add ${REPOSITORY}
   claude plugin install brandye@brandye
@@ -87,7 +86,7 @@ Codex
   codex plugin marketplace add ${REPOSITORY}
   codex plugin add brandye@brandye
 
-Claude, ChatGPT, Perplexity: add a custom connector with the server URL above.
+Claude, ChatGPT, Perplexity: add Brandye with the server URL above.
   Steps: ${HELP_URL}
 
 Not using Brandye yet? Install it from the Shopify App Store:
